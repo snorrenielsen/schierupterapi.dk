@@ -66,15 +66,10 @@ window.addEventListener('scroll', () => {
 }, { passive: true });
 
 // Banner luk
-if (banner && localStorage.getItem('site-banner-dismissed') === '1') {
-  banner.classList.add('is-hidden');
-  document.body.classList.add('banner-hidden');
-}
 document.querySelectorAll('[data-banner-close]').forEach(btn => {
   btn.addEventListener('click', () => {
     banner?.classList.add('is-hidden');
     document.body.classList.add('banner-hidden');
-    try { localStorage.setItem('site-banner-dismissed', '1'); } catch (e) {}
     layoutBanner();
   });
 });
